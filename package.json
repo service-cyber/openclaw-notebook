@@ -1,0 +1,86 @@
+{
+  "name": "@service-cyber/openclaw-notebook",
+  "version": "0.1.0",
+  "description": "Authenticated personal and shared team notebooks for OpenClaw multiplayer Gateways.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/service-cyber/openclaw-notebook.git"
+  },
+  "homepage": "https://github.com/service-cyber/openclaw-notebook#readme",
+  "bugs": {
+    "url": "https://github.com/service-cyber/openclaw-notebook/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "openclaw.plugin.json",
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-control-ui.mjs",
+    "pack:artifact": "node scripts/pack-artifact.mjs"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.3"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "runtimeExtensions": [
+      "./dist/index.js"
+    ],
+    "controlUi": "./src/browser/control-ui.ts",
+    "compat": {
+      "pluginApi": ">=2026.12.3",
+      "minGatewayVersion": "2026.12.3"
+    },
+    "build": {
+      "openclawVersion": "2026.12.14",
+      "pluginSdkVersion": "2026.12.14"
+    }
+  },
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "0.28.2",
+    "eslint": "^10.16.0",
+    "fake-indexeddb": "6.2.9",
+    "openclaw": "2026.12.14",
+    "playwright-core": "1.65.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
+    "lib0": "0.2.120",
+    "y-codemirror.next": "0.3.6",
+    "y-protocols": "1.0.7",
+    "yjs": "13.6.33"
+  }
+}

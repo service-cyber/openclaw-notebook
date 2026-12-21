@@ -1,0 +1,97 @@
+{
+  "id": "openclaw-notebook",
+  "name": "OpenClaw Notebook",
+  "description": "Authenticated personal and shared team notebooks for OpenClaw multiplayer Gateways, backed by retained OpenClaw V2 keyed storage.",
+  "version": "0.1.0",
+  "uiCapabilities": [
+    "page",
+    "navigation"
+  ],
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "notebook_team_read",
+      "notebook_team_append"
+    ]
+  },
+  "toolMetadata": {
+    "notebook_team_read": {
+      "profiles": [
+        "full"
+      ]
+    },
+    "notebook_team_append": {
+      "profiles": [
+        "full"
+      ]
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "teamMembers": {
+        "type": "array",
+        "description": "Explicit server-side allowlist of verified team member profile IDs and approved labels. Omitted or empty disables Team Notebook access.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profileId",
+            "displayName",
+            "color"
+          ],
+          "properties": {
+            "profileId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      },
+      "agentAccess": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Optional Team Notebook agent tool access (disabled by default; never accesses private notebooks).",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "Opt in to Team Notebook read/append tools for the explicitly configured agentId."
+          },
+          "agentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+            "description": "Explicit OpenClaw agent ID permitted to use Team Notebook tools (required when agentAccess.enabled is true)."
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Optional label for attributed agent appends and history entries; defaults to Agent (<agentId>)."
+          },
+          "allowedPageIds": {
+            "type": "array",
+            "description": "Optional allowlist of active Team page IDs accessible to the configured agent; omitted or empty allows all active Team pages.",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:default|[A-Za-z0-9][A-Za-z0-9_-]{0,63})$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
